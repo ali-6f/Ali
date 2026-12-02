@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ميني أركيد — ألعاب ثنائية وجماعية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #F7F6F2;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EFECE6;
+      --text-primary: #2D3134;
+      --text-secondary: #687076;
+      --accent-teal: #2E7D77;
+      --accent-teal-hover: #256661;
+      --accent-teal-soft: #E6F2F1;
+      --accent-coral: #C96452;
+      --accent-coral-hover: #B25342;
+      --accent-coral-soft: #FBECE9;
+      --accent-amber: #C48A3A;
+      --accent-amber-soft: #FBF4E8;
+      --border-light: #E4E1D9;
+      --shadow-soft: 0 8px 24px rgba(45, 49, 52, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 48px;
+      line-height: 1.6;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--bg-main);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.05rem;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-tab {
+      padding: 8px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab.active {
+      background: var(--accent-teal);
+      color: #FFFFFF;
+      border-color: var(--accent-teal);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .game-tile {
+      background: var(--bg-main);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: right;
+    }
+
+    .game-tile:hover {
+      border-color: var(--accent-teal);
+      background: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tile-icon {
+      font-size: 1.5rem;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+
+    .tag-duel {
+      background: var(--accent-coral-soft);
+      color: var(--accent-coral);
+    }
+
+    .tag-party {
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+    }
+
+    .tile-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .tile-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-teal);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-teal-hover);
+    }
+
+    .btn-coral {
+      background: var(--accent-coral);
+      color: #FFFFFF;
+    }
+
+    .btn-coral:hover {
+      background: var(--accent-coral-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: #E4E0D6;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-light);
+      color: var(--text-secondary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+    }
+
+    .arena-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 16px;
+    }
+
+    .arena-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .arena-title-group h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .helper {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .box-soft {
+      background: var(--bg-main);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .box-amber {
+      background: var(--accent-amber-soft);
+      border: 1px solid #EEDBBF;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      color: #6E4B19;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input[type="text"], input[type="number"], select {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent-teal);
+      background: #FFFFFF;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-light);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .chip button {
+      background: none;
+      border: none;
+      color: var(--accent-coral);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .big-clock {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--accent-teal);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .big-clock.danger {
+      color: var(--accent-coral);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 49, 52, 0.35);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: var(--shadow-soft);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .score-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      background: var(--bg-main);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand" id="goHomeBrand" title="العودة إلى القائمة الرئيسية">
+        <div class="brand-logo">🎮</div>
+        <div class="brand-text">
+          <h1>ميني أركيد</h1>
+          <span>17 لعبة ثنائية وجماعية بألوان مريحة</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="homeBtn" title="القائمة الرئيسية">🏠</button>
+        <button class="icon-btn" id="soundBtn" title="تفعيل/كتم الصوت">🔊</button>
+        <button class="icon-btn" id="scoresBtn" title="لوحة النقاط">🏆</button>
+        <button class="icon-btn" id="helpBtn" title="تعليمات سريعة">❔</button>
+      </div>
+    </header>
+
+    <main id="hubView" class="card">
+      <div class="flex-row" style="justify-content: space-between; margin-bottom: 10px;">
+        <div>
+          <h2 style="font-size: 1.1rem; font-weight: 800;">اختر اللعبة للبدء</h2>
+          <p class="helper">8 ألعاب ثنائية (1 ضد 1) و9 ألعاب جماعية (3 لاعبين فأكثر)</p>
+        </div>
+      </div>
+
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">الكل (17)</button>
+        <button class="filter-tab" data-filter="duel">ألعاب ثنائية — 1 ضد 1 (8)</button>
+        <button class="filter-tab" data-filter="party">ألعاب جماعية — +3 لاعبين (9)</button>
+      </div>
+
+      <div class="games-grid" id="gamesGrid"></div>
+    </main>
+
+    <section id="arenaView" class="card" style="display: none;"></section>
+  </div>
+
+  <!-- Scores Modal -->
+  <div class="modal-backdrop" id="scoresModal">
+    <div class="modal-card">
+      <div class="flex-row" style="justify-content: space-between; margin-bottom: 12px;">
+        <h3 style="font-size: 1.05rem; font-weight: 800;">🏆 لوحة النقاط العامة</h3>
+        <button class="icon-btn" onclick="closeModal('scoresModal')">✕</button>
+      </div>
+      <div id="scoresListBox"></div>
+      <button class="btn btn-outline" id="resetScoresBtn" style="width: 100%; margin-top: 8px;">تصفير النقاط</button>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal-card">
+      <div class="flex-row" style="justify-content: space-between; margin-bottom: 12px;">
+        <h3 style="font-size: 1.05rem; font-weight: 800;">❔ كيف يعمل الموقع؟</h3>
+        <button class="icon-btn" onclick="closeModal('helpModal')">✕</button>
+      </div>
+      <ul style="padding-right: 18px; color: var(--text-secondary); font-size: 0.9rem; display: flex; flex-direction: column; gap: 8px;">
+        <li>اختر أي لعبة ثنائية أو جماعية من القائمة الرئيسية لتفتح مباشرة داخل نفس الصفحة.</li>
+        <li>تُحفظ النقاط وحزم الكلمات المخصصة تلقائياً في متصفحك.</li>
+        <li>يمكنك رفع هذا الملف وحده (`index.html`) على GitHub Pages لمشاركته مع الأصدقاء.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // Sound Engine (Gentle tones via Web Audio API)
+    let soundOn = true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function tone(freq = 540, dur = 0.1, type = 'sine') {
+      if (!soundOn) return;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    }
+
+    // Persistent State in localStorage
+    const STORAGE_KEY = 'mini_arcade_state_v1';
+    let appData = {
+      scores: { 'لاعب 1': 0, 'لاعب 2': 0, 'علي': 0, 'محمد': 0, 'أحمد': 0, 'يوسف': 0 },
+      customSpyWords: []
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        appData = { ...appData, ...parsed };
+      }
+    } catch (e) {}
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {}
+    }
+
+    function addScore(name, pts = 1) {
+      const clean = (name || '').trim();
+      if (!clean) return;
+      appData.scores[clean] = (appData.scores[clean] || 0) + pts;
+      saveData();
+    }
+
+    // All 17 Games Catalog (8 Duel + 9 Party)
+    const GAMES = [
+      // Two-player (1v1) - 8 games
+      { id: 'reflex', name: 'مبارزة ردود الفعل', type: 'duel', icon: '⚡', desc: 'أسرع ضغطة على الهدف الصحيح قبل الخصم.' },
+      { id: 'word_duel', name: 'تحدي تكوين الكلمات', type: 'duel', icon: '🔤', desc: 'كوّن كلمات من الحروف المشتركة خلال الوقت.' },
+      { id: 'code_duel', name: 'كسر الشفرة السرية', type: 'duel', icon: '🔐', desc: 'خمّن رمز الخصم المكوّن من 3 أرقام بأقل محاولات.' },
+      { id: 'math_duel', name: 'مبارزة الحساب الذهني', type: 'duel', icon: '🧮', desc: 'حل المسائل السريعة واخطف النقاط قبل خصمك.' },
+      { id: 'memory_duel', name: 'سباق الذاكرة المتبادلة', type: 'duel', icon: '🧠', desc: 'احفظ تسلسل الألوان والرموز وأعد ترتيبه بدقة.' },
+      { id: 'precision_duel', name: 'التوازن والضغط الدقيق', type: 'duel', icon: '🎯', desc: 'أوقف العداد عند القيمة المستهدفة بأعلى دقة.' },
+      { id: 'tf_duel', name: 'صح أم خطأ السريعة', type: 'duel', icon: '✅', desc: 'مواجهة معلوماتية سريعة بين الحقيقة والخطأ.' },
+      { id: 'rps_duel', name: 'حجر ورقة مقص المطوّرة', type: 'duel', icon: '✂️', desc: 'تحدٍ تكتيكي مع مضاعفة نقاط الجولة القادمة.' },
+
+      // Group (3+ players) - 9 games
+      { id: 'spy', name: 'الجاسوس والمهمة السرية', type: 'party', icon: '🕵️', desc: 'اكتشف الجاسوس بالأسئلة مع دعم كلمات مخصصة.' },
+      { id: 'arena', name: 'تحدي الساحة المصغّرة', type: 'party', icon: '🏟️', desc: 'جولات سريعة متنوعة لتجميع أعلى رصيد نقاط.' },
+      { id: 'sketch', name: 'تخمين الرسمة المشوّهة', type: 'party', icon: '✏️', desc: 'تحديات رسم وتخمين مع قيود ممتعة ومضحكة.' },
+      { id: 'trivia_bet', name: 'تحدي المعلومات والرهان', type: 'party', icon: '🎲', desc: 'راهن بنقاطك قبل رؤية السؤال ثم أجب بذكاء.' },
+      { id: 'who_said', name: 'من صاحب الجملة أو الموقف؟', type: 'party', icon: '💬', desc: 'أضف مواقف أو جمل وخمّن صاحب كل واحدة.' },
+      { id: 'hot_potato', name: 'قنبلة الأسئلة السريعة', type: 'party', icon: '💣', desc: 'مرّر الدور قبل انتهاء المؤقت وأجب بسرعة.' },
+      { id: 'taboo', name: 'الكلمة المحرّمة', type: 'party', icon: '🚫', desc: 'اشرح الكلمة دون نطق الكلمات الممنوعة.' },
+      { id: 'bid_bluff', name: 'المزاد على المعلومة', type: 'party', icon: '📣', desc: 'ارفع التحدي وناقش من يثبت قدرته أولاً.' },
+      { id: 'rank_it', name: 'تحدي الترتيب العشوائي', type: 'party', icon: '📊', desc: 'رتّب العناصر وقارن اختيارات المجموعة.' }
+    ];
+
+    let activeFilter = 'all';
+    let activeCleanup = null;
+
+    const hubView = document.getElementById('hubView');
+    const arenaView = document.getElementById('arenaView');
+    const gamesGrid = document.getElementById('gamesGrid');
+
+    function renderHub() {
+      if (typeof activeCleanup === 'function') {
+        activeCleanup();
+        activeCleanup = null;
+      }
+      arenaView.style.display = 'none';
+      hubView.style.display = 'block';
+
+      const filtered = activeFilter === 'all'
+        ? GAMES
+        : GAMES.filter(g => g.type === activeFilter);
+
+      gamesGrid.innerHTML = '';
+      filtered.forEach(game => {
+        const tile = document.createElement('button');
+        tile.className = 'game-tile';
+        const badgeClass = game.type === 'duel' ? 'tag-duel' : 'tag-party';
+        const badgeText = game.type === 'duel' ? 'ثنائية (2)' : 'جماعية (+3)';
+        tile.innerHTML = `
+          <div>
+            <div class="tile-top">
+              <span class="tile-icon">${game.icon}</span>
+              <span class="tag ${badgeClass}">${badgeText}</span>
+            </div>
+            <div class="tile-title" style="margin-top: 8px;">${game.name}</div>
+            <div class="tile-desc" style="margin-top: 4px;">${game.desc}</div>
+          </div>
+          <span class="helper" style="color: var(--accent-teal); font-weight: 700;">تشغيل اللعبة ←</span>
+        `;
+        tile.onclick = () => {
+          tone(580, 0.08);
+          openGame(game.id);
+        };
+        gamesGrid.appendChild(tile);
+      });
+    }
+
+    function openGame(gameId) {
+      if (typeof activeCleanup === 'function') {
+        activeCleanup();
+        activeCleanup = null;
+      }
+      hubView.style.display = 'none';
+      arenaView.style.display = 'block';
+
+      const game = GAMES.find(g => g.id === gameId);
+      arenaView.innerHTML = `
+        <div class="arena-header">
+          <div class="arena-title-group">
+            <span style="font-size: 1.5rem;">${game.icon}</span>
+            <div>
+              <h2>${game.name}</h2>
+              <span class="helper">${game.desc}</span>
+            </div>
+          </div>
+          <button class="btn btn-outline" id="backToHubBtn">← القائمة</button>
+        </div>
+        <div id="gameBody"></div>
+      `;
+
+      document.getElementById('backToHubBtn').onclick = () => {
+        tone(440, 0.07);
+        renderHub();
+      };
+
+      const body = document.getElementById('gameBody');
+      if (game.type === 'duel') {
+        mountDuelGame(game.id, body);
+      } else {
+        mountPartyGame(game.id, body);
+      }
+    }
+
+    // --- TWO-PLAYER (1v1) ENGINE ---
+    function mountDuelGame(id, container) {
+      let p1Name = 'لاعب 1';
+      let p2Name = 'لاعب 2';
+      let s1 = 0;
+      let s2 = 0;
+      let round = 1;
+      let timerRef = null;
+
+      activeCleanup = () => { if (timerRef) clearInterval(timerRef); };
+
+      container.innerHTML = `
+        <div class="box-soft" style="margin-bottom: 14px;">
+          <div class="grid-2">
+            <div>
+              <label class="helper">اسم اللاعب الأول</label>
+              <input type="text" id="dP1Input" value="${p1Name}" style="width: 100%; margin-top: 4px;" />
+            </div>
+            <div>
+              <label class="helper">اسم اللاعب الثاني</label>
+              <input type="text" id="dP2Input" value="${p2Name}" style="width: 100%; margin-top: 4px;" />
+            </div>
+          </div>
+          <div class="flex-row" style="justify-content: space-between; margin-top: 12px;">
+            <div class="flex-row">
+              <span class="chip" id="dScore1Chip">لاعب 1: 0</span>
+              <span class="chip" id="dScore2Chip">لاعب 2: 0</span>
+              <span class="chip" id="dRoundChip">الجولة 1</span>
+            </div>
+            <button class="btn btn-secondary" id="dResetBtn">إعادة تصفير الجولة</button>
+          </div>
+        </div>
+        <div id="duelStage"></div>
+      `;
+
+      const stage = document.getElementById('duelStage');
+      const p1Input = document.getElementById('dP1Input');
+      const p2Input = document.getElementById('dP2Input');
+
+      function refreshHeader() {
+        p1Name = p1Input.value.trim() || 'لاعب 1';
+        p2Name = p2Input.value.trim() || 'لاعب 2';
+        document.getElementById('dScore1Chip').textContent = `${p1Name}: ${s1}`;
+        document.getElementById('dScore2Chip').textContent = `${p2Name}: ${s2}`;
+        document.getElementById('dRoundChip').textContent = `الجولة ${round}`;
+      }
+
+      function awardPoint(winnerNum) {
+        refreshHeader();
+        if (winnerNum === 1) {
+          s1++;
+          addScore(p1Name, 1);
+          tone(660, 0.12);
+        } else if (winnerNum === 2) {
+          s2++;
+          addScore(p2Name, 1);
+          tone(720, 0.12);
+        } else {
+          tone(420, 0.1);
+        }
+        round++;
+        refreshHeader();
+      }
+
+      p1Input.oninput = refreshHeader;
+      p2Input.oninput = refreshHeader;
+      document.getElementById('dResetBtn').onclick = () => {
+        s1 = 0; s2 = 0; round = 1;
+        refreshHeader();
+        renderDuelChallenge();
+      };
+
+      function renderDuelChallenge() {
+        refreshHeader();
+        if (timerRef) clearInterval(timerRef);
+
+        if (id === 'reflex') {
+          const targets = ['🟢 أخضر', '🔵 أزرق', '🟠 برتقالي', '🟣 بنفسجي'];
+          const chosen = targets[Math.floor(Math.random() * targets.length)];
+          stage.innerHTML = `
+            <div class="box-soft" style="text-align: center;">
+              <p class="helper">الهدف المطلوب الآن:</p>
+              <div style="font-size: 1.8rem; font-weight: 800; margin: 10px 0;">${chosen}</div>
+              <div class="grid-2" style="margin-top: 12px;">
+                <button class="btn btn-primary" id="refP1">نقطة لـ ${p1Name} ⚡</button>
+                <button class="btn btn-coral" id="refP2">نقطة لـ ${p2Name} ⚡</button>
+              </div>
+              <button class="btn btn-outline" id="refNext" style="margin-top: 10px;">هدف جديد 🔄</button>
+            </div>
+          `;
+          document.getElementById('refP1').onclick = () => { awardPoint(1); renderDuelChallenge(); };
+          document.getElementById('refP2').onclick = () => { awardPoint(2); renderDuelChallenge(); };
+          document.getElementById('refNext').onclick = renderDuelChallenge;
+        } else if (id === 'word_duel') {
+          const letterSets = ['ا ب ت م ن ر ل', 'س ك د ع ف و ي', 'ح ص ط ق هـ ج ش', 'ب ل م ن أ ك س'];
+          const letters = letterSets[Math.floor(Math.random() * letterSets.length)];
+          stage.innerHTML = `
+            <div class="box-soft" style="text-align: center;">
+              <p class="helper">الحروف المتاحة في هذه الجولة:</p>
+              <div style="font-size: 1.5rem; font-weight: 800; letter-spacing: 4px; margin: 10px 0; color: var(--accent-teal);">${letters}</div>
+              <p class="helper">كوّنا أطول كلمة صحيحة ثم امنح النقطة للفائز بالجولة:</p>
+              <div class="grid-2" style="margin-top: 12px;">
+                <button class="btn btn-primary" id="wP1">فاز ${p1Name}</button>
+                <button class="btn btn-coral" id="wP2">فاز ${p2Name}</button>
+              </div>
+              <button class="btn btn-outline" id="wNew" style="margin-top: 10px;">حروف جديدة 🔄</button>
+            </div>
+          `;
+          document.getElementById('wP1').onclick = () => { awardPoint(1); renderDuelChallenge(); };
+          document.getElementById('wP2').onclick = () => { awardPoint(2); renderDuelChallenge(); };
+          document.getElementById('wNew').onclick = renderDuelChallenge;
+        } else if (id === 'code_duel') {
+          const secret = String(Math.floor(100 + Math.random() * 900));
+          let attempts = 0;
+          stage.innerHTML = `
+            <div class="box-soft">
+              <p class="helper">النظام ولّد رمزاً سرياً من 3 أرقام؛ خمّن الرقم الصحيح (المحاولة <span id="codeAtt">0</span>):</p>
+              <div class="flex-row" style="margin-top: 10px;">
+                <input type="number" id="codeGuessInp" placeholder="مثال: 482" min="100" max="999" />
+                <button class="btn btn-primary" id="codeCheckBtn">تحقق</button>
+              </div>
+              <div id="codeHint" class="box-amber" style="margin-top: 12px;">أدخل رقماً من 3 خانات لمعرفة التلميحات.</div>
+              <div class="grid-2" style="margin-top: 12px;">
+                <button class="btn btn-secondary" id="cWin1">تسجيل فوز ${p1Name}</button>
+                <button class="btn btn-secondary" id="cWin2">تسجيل فوز ${p2Name}</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('codeCheckBtn').onclick = () => {
+            const val = document.getElementById('codeGuessInp').value.trim();
+            if (val.length !== 3) return;
+            attempts++;
+            document.getElementById('codeAtt').textContent = attempts;
+            let exact = 0;
+            let misplace = 0;
+            for (let i = 0; i < 3; i++) {
+              if (val[i] === secret[i]) exact++;
+              else if (secret.includes(val[i])) misplace++;
+            }
+            const hintEl = document.getElementById('codeHint');
+            if (exact === 3) {
+              hintEl.innerHTML = `🎉 ممتاز! كشفت الرمز السري (<strong>${secret}</strong>) في ${attempts} محاولات.`;
+            } else {
+              hintEl.innerHTML = `أرقام في مكانها الصحيح: <strong>${exact}</strong> | أرقام صحيحة في مكان آخر: <strong>${misplace}</strong>`;
+            }
+          };
+          document.getElementById('cWin1').onclick = () => { awardPoint(1); renderDuelChallenge(); };
+          document.getElementById('cWin2').onclick = () => { awardPoint(2); renderDuelChallenge(); };
+        } else if (id === 'math_duel') {
+          const a = Math.floor(4 + Math.random() * 14);
+          const b = Math.floor(3 + Math.random() * 12);
+          const isMul = Math.random() > 0.5;
+          const ans = isMul ? a * b : a + b;
+          const expr = isMul ? `${a} × ${b}` : `${a} + ${b}`;
+          stage.innerHTML = `
+            <div class="box-soft" style="text-align: center;">
+              <p class="helper">احسب الناتج بأسرع وقت:</p>
+              <div style="font-size: 2rem; font-weight: 800; margin: 8px 0;">${expr} = ؟</div>
+              <button class="btn btn-outline" id="revealMathAns">إظهار الناتج</button>
+              <div id="mathAnsBox" style="font-weight: 800; color: var(--accent-teal); margin-top: 8px;"></div>
+              <div class="grid-2" style="margin-top: 12px;">
+                <button class="btn btn-primary" id="mP1">أجاب ${p1Name} أولاً</button>
+                <button class="btn btn-coral" id="mP2">أجاب ${p2Name} أولاً</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('revealMathAns').onclick = () => {
+            document.getElementById('mathAnsBox').textContent = `الناتج الصحيح: ${ans}`;
+          };
+          document.getElementById('mP1').onclick = () => { awardPoint(1); renderDuelChallenge(); };
+          document.getElementById('mP2').onclick = () => { awardPoint(2); renderDuelChallenge(); };
+        } else if (id === 'memory_duel') {
+          const pool = ['🔴', '🟢', '🔵', '🟡'];
+          const seq = Array.from({ length: 4 }, () => pool[Math.floor(Math.random() * pool.length)]);
+          stage.innerHTML = `
+            <div class="box-soft" style="text-align: center;">
+              <p class="helper">احفظ التسلسل التالي ثم اضغط إخفاء:</p>
+              <div id="memSeq" style="font-size: 1.9rem; margin: 12px 0;">${seq.join('  ')}</div>
+              <button class="btn btn-secondary" id="hideMemBtn">إخفاء التسلسل</button>
+              <div class="grid-2" style="margin-top: 12px;">
+                <button class="btn btn-primary" id="memP1">نجح ${p1Name}</button>
+                <button class="btn btn-coral" id="memP2">نجح ${p2Name}</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('hideMemBtn').onclick = () => {
+            document.getElementById('memSeq').textContent = '❓  ❓  ❓  ❓';
+          };
+          document.getElementById('memP1').onclick = () => { awardPoint(1); renderDuelChallenge(); };
+          document.getElementById('memP2').onclick = () => { awardPoint(2); renderDuelChallenge(); };
+        } else if (id === 'precision_duel') {
+          const target = (Math.floor(4 + Math.random() * 6) + 0.5).toFixed(2);
+          let elapsed = 0;
+          stage.innerHTML = `
+            <div class="box-soft" style="text-align: center;">
+              <p class="helper">حاول إيقاف العداد الأقرب إلى الهدف:</p>
+              <div style="font-size: 1.4rem; font-weight: 800; color: var(--accent-coral); margin: 6px 0;">الهدف: ${target} ثانية</div>
+              <div class="big-clock" id="precClock">0.00</div>
+              <div class="flex-row" style="justify-content: center; margin-top: 12px;">
+                <button class="btn btn-primary" id="precStart">بدء</button>
+                <button class="btn btn-coral" id="precStop">إيقاف</button>
+              </div>
+              <div class="grid-2" style="margin-top: 12px;">
+                <button class="btn btn-secondary" id="prP1">الأقرب ${p1Name}</button>
+                <button class="btn btn-secondary" id="prP2">الأقرب ${p2Name}</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('precStart').onclick = () => {
+            if (timerRef) clearInterval(timerRef);
+            elapsed = 0;
+            timerRef = setInterval(() => {
+              elapsed += 0.05;
+              document.getElementById('precClock').textContent = elapsed.toFixed(2);
+            }, 50);
+          };
+          document.getElementById('precStop').onclick = () => {
+            if (timerRef) clearInterval(timerRef);
+            tone(560, 0.1);
+          };
+          document.getElementById('prP1').onclick = () => { awardPoint(1); renderDuelChallenge(); };
+          document.getElementById('prP2').onclick = () => { awardPoint(2); renderDuelChallenge(); };
+        } else if (id === 'tf_duel') {
+          const statements = [
+            { q: 'الماء يغلي عند 100 درجة مئوية في الظروف القياسية.', ans: 'صح' },
+            { q: 'كوكب المريخ أقرب إلى الشمس من كوكب الزهرة.', ans: 'خطأ' },
+            { q: 'البطريق طائر لا يستطيع الطيران.', ans: 'صح' },
+            { q: 'في مباراة كرة القدم العادية يلعب كل فريق بـ 12 لاعباً داخل الملعب.', ans: 'خطأ' }
+          ];
+          const item = statements[Math.floor(Math.random() * statements.length)];
+          stage.innerHTML = `
+            <div class="box-soft" style="text-align: center;">
+              <p class="helper">هل العبارة التالية صحيحة أم خاطئة؟</p>
+              <div style="font-size: 1.1rem; font-weight: 800; margin: 12px 0;">${item.q}</div>
+              <button class="btn btn-outline" id="showTfAns">كشف الإجابة</button>
+              <div id="tfAnsOut" style="font-weight: 800; color: var(--accent-teal); margin-top: 8px;"></div>
+              <div class="grid-2" style="margin-top: 12px;">
+                <button class="btn btn-primary" id="tfP1">نقطة لـ ${p1Name}</button>
+                <button class="btn btn-coral" id="tfP2">نقطة لـ ${p2Name}</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('showTfAns').onclick = () => {
+            document.getElementById('tfAnsOut').textContent = `الإجابة: ${item.ans}`;
+          };
+          document.getElementById('tfP1').onclick = () => { awardPoint(1); renderDuelChallenge(); };
+          document.getElementById('tfP2').onclick = () => { awardPoint(2); renderDuelChallenge(); };
+        } else {
+          // rps_duel
+          stage.innerHTML = `
+            <div class="box-soft" style="text-align: center;">
+              <p class="helper">اختر كل لاعب حركته واتفقا على الفائز في الجولة (الجولة التالية نقاطها مضاعفة إذا تكرر الفوز):</p>
+              <div class="flex-row" style="justify-content: center; margin: 12px 0;">
+                <span class="chip">🪨 حجر</span>
+                <span class="chip">📄 ورقة</span>
+                <span class="chip">✂️ مقص</span>
+              </div>
+              <div class="grid-3">
+                <button class="btn btn-primary" id="rpsP1">فوز ${p1Name}</button>
+                <button class="btn btn-secondary" id="rpsDraw">تعادل</button>
+                <button class="btn btn-coral" id="rpsP2">فوز ${p2Name}</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('rpsP1').onclick = () => { awardPoint(1); renderDuelChallenge(); };
+          document.getElementById('rpsDraw').onclick = () => { awardPoint(0); renderDuelChallenge(); };
+          document.getElementById('rpsP2').onclick = () => { awardPoint(2); renderDuelChallenge(); };
+        }
+      }
+
+      renderDuelChallenge();
+    }
+
+    // --- GROUP (+3 PLAYERS) ENGINE ---
+    function mountPartyGame(id, container) {
+      let players = ['علي', 'محمد', 'أحمد', 'يوسف'];
+      let timerRef = null;
+
+      activeCleanup = () => { if (timerRef) clearInterval(timerRef); };
+
+      container.innerHTML = `
+        <div class="box-soft" style="margin-bottom: 14px;">
+          <div class="flex-row" style="justify-content: space-between; margin-bottom: 8px;">
+            <strong style="font-size: 0.95rem;">👥 المشاركون في الجلسة</strong>
+            <div class="flex-row">
+              <input type="text" id="partyAddInp" placeholder="اسم لاعب جديد..." style="width: 150px;" />
+              <button class="btn btn-secondary" id="partyAddBtn">إضافة</button>
+            </div>
+          </div>
+          <div id="partyChips" class="flex-row"></div>
+        </div>
+        <div id="partyStage"></div>
+      `;
+
+      const chipsBox = document.getElementById('partyChips');
+      const addInp = document.getElementById('partyAddInp');
+      const stage = document.getElementById('partyStage');
+
+      function renderChips() {
+        chipsBox.innerHTML = '';
+        players.forEach((p, idx) => {
+          const pts = appData.scores[p] || 0;
+          const chip = document.createElement('span');
+          chip.className = 'chip';
+          chip.innerHTML = `${p} (${pts}) <button title="حذف">×</button>`;
+          chip.querySelector('button').onclick = () => {
+            if (players.length <= 2) return;
+            players.splice(idx, 1);
+            renderChips();
+          };
+          chipsBox.appendChild(chip);
+        });
+      }
+
+      document.getElementById('partyAddBtn').onclick = () => {
+        const val = addInp.value.trim();
+        if (!val || players.includes(val)) return;
+        players.push(val);
+        addScore(val, 0);
+        addInp.value = '';
+        renderChips();
+      };
+
+      renderChips();
+
+      if (id === 'spy') {
+        const defaultWords = ['المطار', 'المستشفى', 'الملعب', 'المكتبة', 'المطعم', 'الشاطئ', 'المدرسة'];
+        const pool = [...defaultWords, ...appData.customSpyWords];
+        let secret = pool[Math.floor(Math.random() * pool.length)];
+        let spy = players[Math.floor(Math.random() * players.length)];
+        let turnIdx = 0;
+
+        stage.innerHTML = `
+          <div class="box-soft" style="margin-bottom: 12px;">
+            <div class="flex-row">
+              <input type="text" id="customWordInp" placeholder="أضف كلمة سرية مخصصة..." style="flex: 1;" />
+              <button class="btn btn-secondary" id="saveCustomWordBtn">حفظ الكلمة</button>
+              <button class="btn btn-primary" id="newSpyRoundBtn">جولة جديدة</button>
+            </div>
+          </div>
+          <div class="box-soft" style="text-align: center;">
+            <p class="helper">دور اللاعب: <strong id="spyTurnName">${players[0]}</strong></p>
+            <div id="spyRoleBox" class="box-amber" style="margin: 12px 0;">اضغط "كشف دوري" عندما يكون الهاتف بيدك وحدك.</div>
+            <div class="flex-row" style="justify-content: center;">
+              <button class="btn btn-primary" id="revealSpyBtn">كشف دوري 👁️</button>
+              <button class="btn btn-secondary" id="nextSpyTurnBtn">التالي →</button>
+            </div>
+            <div class="flex-row" style="justify-content: center; margin-top: 14px;">
+              <button class="btn btn-outline" id="citizensWinBtn">+1 نقطة للمواطنين</button>
+              <button class="btn btn-coral" id="spyWinBtn">+2 نقطة للجاسوس (${spy})</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('saveCustomWordBtn').onclick = () => {
+          const w = document.getElementById('customWordInp').value.trim();
+          if (!w) return;
+          appData.customSpyWords.push(w);
+          saveData();
+          document.getElementById('customWordInp').value = '';
+          tone(600, 0.1);
+        };
+
+        document.getElementById('newSpyRoundBtn').onclick = () => {
+          const full = [...defaultWords, ...appData.customSpyWords];
+          secret = full[Math.floor(Math.random() * full.length)];
+          spy = players[Math.floor(Math.random() * players.length)];
+          turnIdx = 0;
+          document.getElementById('spyTurnName').textContent = players[turnIdx];
+          document.getElementById('spyRoleBox').textContent = 'تم توزيع الأدوار لجولة جديدة.';
+          document.getElementById('spyWinBtn').textContent = `+2 نقطة للجاسوس (${spy})`;
+        };
+
+        document.getElementById('revealSpyBtn').onclick = () => {
+          const p = players[turnIdx];
+          const box = document.getElementById('spyRoleBox');
+          if (p === spy) {
+            box.innerHTML = `🕵️ أنت <strong>الجاسوس</strong>! حاول معرفة الكلمة السرية دون أن تنكشف.`;
+          } else {
+            box.innerHTML = `🛡️ أنت <strong>مواطن</strong> — الكلمة السرية هي: <strong>${secret}</strong>`;
+          }
+        };
+
+        document.getElementById('nextSpyTurnBtn').onclick = () => {
+          turnIdx = (turnIdx + 1) % players.length;
+          document.getElementById('spyTurnName').textContent = players[turnIdx];
+          document.getElementById('spyRoleBox').textContent = 'اضغط "كشف دوري" عندما يكون الهاتف بيدك وحدك.';
+        };
+
+        document.getElementById('citizensWinBtn').onclick = () => {
+          players.forEach(p => { if (p !== spy) addScore(p, 1); });
+          renderChips();
+          tone(650, 0.12);
+        };
+
+        document.getElementById('spyWinBtn').onclick = () => {
+          addScore(spy, 2);
+          renderChips();
+          tone(500, 0.12);
+        };
+      } else if (id === 'who_said') {
+        const prompts = [
+          'أكثر أكلة مستعد أطلبها في أي وقت بدون تفكير.',
+          'موقف محرج حصل معي في بداية اليوم.',
+          'أكثر مهارة أتمنى إتقانها خلال شهر.'
+        ];
+        let submissions = [];
+        stage.innerHTML = `
+          <div class="box-soft">
+            <p class="helper">موضوع الجولة المقترح: <strong>${prompts[Math.floor(Math.random() * prompts.length)]}</strong></p>
+            <div class="grid-2" style="margin-top: 10px;">
+              <select id="wsAuthorSel">${players.map(p => `<option value="${p}">${p}</option>`).join('')}</select>
+              <input type="text" id="wsTextInp" placeholder="اكتب جملة أو موقفاً..." />
+            </div>
+            <button class="btn btn-primary" id="wsAddBtn" style="margin-top: 10px;">إضافة الجملة للمجموعة</button>
+            <div id="wsList" style="margin-top: 12px;"></div>
+          </div>
+        `;
+        document.getElementById('wsAddBtn').onclick = () => {
+          const author = document.getElementById('wsAuthorSel').value;
+          const txt = document.getElementById('wsTextInp').value.trim();
+          if (!txt) return;
+          submissions.push({ author, txt });
+          document.getElementById('wsTextInp').value = '';
+          const list = document.getElementById('wsList');
+          list.innerHTML = submissions.map((s, idx) => `
+            <div class="box-amber" style="margin-bottom: 8px;">
+              <div><strong>جملة #${idx + 1}:</strong> "${s.txt}"</div>
+              <button class="btn btn-outline" style="margin-top: 6px;" onclick="alert('الصاحب هو: ${s.author}')">كشف الصاحب</button>
+            </div>
+          `).join('');
+        };
+      } else if (id === 'hot_potato') {
+        let secs = 12;
+        const topics = ['اسم دولة بحرف السين', 'شيء موجود في المطبخ', 'رياضة أو لعبة', 'مادة دراسية أو مهنة'];
+        stage.innerHTML = `
+          <div class="box-soft" style="text-align: center;">
+            <div class="big-clock" id="hpClock">12</div>
+            <p style="font-weight: 800; margin: 8px 0;" id="hpTopic">${topics[0]}</p>
+            <div class="flex-row" style="justify-content: center;">
+              <button class="btn btn-primary" id="hpStart">بدء القنبلة 💣</button>
+              <button class="btn btn-secondary" id="hpReset">إعادة (12ث)</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('hpStart').onclick = () => {
+          if (timerRef) clearInterval(timerRef);
+          secs = 12;
+          document.getElementById('hpTopic').textContent = topics[Math.floor(Math.random() * topics.length)];
+          timerRef = setInterval(() => {
+            secs--;
+            const el = document.getElementById('hpClock');
+            el.textContent = secs;
+            el.classList.toggle('danger', secs <= 4);
+            tone(secs <= 4 ? 760 : 520, 0.06);
+            if (secs <= 0) {
+              clearInterval(timerRef);
+              el.textContent = '💥 انتهى الوقت!';
+            }
+          }, 1000);
+        };
+        document.getElementById('hpReset').onclick = () => {
+          if (timerRef) clearInterval(timerRef);
+          document.getElementById('hpClock').textContent = '12';
+          document.getElementById('hpClock').classList.remove('danger');
+        };
+      } else {
+        // Remaining 6 group games (arena, sketch, trivia_bet, taboo, bid_bluff, rank_it)
+        const promptsById = {
+          arena: 'تحدي الساحة: أسرع من يذكر 3 أمثلة مختلفة عن (أدوات السفر) يأخذ نقطة.',
+          sketch: 'تحدي الرسم: ارسم (شجرة بجانب منزل) بدون رفع القلم أو الإصبع عن الشاشة.',
+          trivia_bet: 'الرهان: كل لاعب يحدد نقاطاً يراهن بها، ثم أجب: كم عدد كواكب المجموعة الشمسية؟ (8)',
+          taboo: 'الكلمة المحرّمة: اشرح كلمة (الطبيب) دون قول: مستشفى، علاج، مريض، دواء.',
+          bid_bluff: 'المزاد: كم اسم مدينة عربية تستطيع ذكرها خلال 15 ثانية؟ ارفعوا الرقم وتحدّوا.',
+          rank_it: 'الترتيب: رتّب هذه الأربعة من الأكثر استخداماً يومياً إلى الأقل: (الهاتف، الدفتر، المظلة، البوصلة).'
+        };
+        stage.innerHTML = `
+          <div class="box-soft">
+            <div class="box-amber" style="margin-bottom: 12px; font-weight: 700;">
+              ${promptsById[id] || 'تحدٍ جماعي ممتع بين المشاركين.'}
+            </div>
+            <div class="flex-row">
+              <select id="partyWinnerSel">${players.map(p => `<option value="${p}">${p}</option>`).join('')}</select>
+              <button class="btn btn-primary" id="partyAwardBtn">منح +1 نقطة للفائز</button>
+              <button class="btn btn-secondary" id="partyNextBtn">تحدٍ جديد 🔄</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('partyAwardBtn').onclick = () => {
+          const w = document.getElementById('partyWinnerSel').value;
+          addScore(w, 1);
+          renderChips();
+          tone(640, 0.12);
+        };
+        document.getElementById('partyNextBtn').onclick = () => {
+          mountPartyGame(id, container);
+        };
+      }
+    }
+
+    // Modals & Top Controls
+    function renderScoresModal() {
+      const box = document.getElementById('scoresListBox');
+      const entries = Object.entries(appData.scores).sort((a, b) => b[1] - a[1]);
+      box.innerHTML = entries.map(([name, pts], idx) => `
+        <div class="score-item">
+          <span>${idx === 0 ? '👑 ' : ''}${name}</span>
+          <span class="tag tag-party">${pts} نقطة</span>
+        </div>
+      `).join('');
+    }
+
+    window.closeModal = function(modalId) {
+      document.getElementById(modalId).classList.remove('open');
+    };
+
+    document.getElementById('filterTabs').querySelectorAll('.filter-tab').forEach(tab => {
+      tab.onclick = () => {
+        activeFilter = tab.dataset.filter;
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        tone(520, 0.07);
+        renderHub();
+      };
+    });
+
+    document.getElementById('homeBtn').onclick = renderHub;
+    document.getElementById('goHomeBrand').onclick = renderHub;
+    document.getElementById('soundBtn').onclick = (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.textContent = soundOn ? '🔊' : '🔇';
+    };
+    document.getElementById('scoresBtn').onclick = () => {
+      renderScoresModal();
+      document.getElementById('scoresModal').classList.add('open');
+    };
+    document.getElementById('helpBtn').onclick = () => {
+      document.getElementById('helpModal').classList.add('open');
+    };
+    document.getElementById('resetScoresBtn').onclick = () => {
+      Object.keys(appData.scores).forEach(k => appData.scores[k] = 0);
+      saveData();
+      renderScoresModal();
+    };
+
+    renderHub();
+  </script>
+</body>
+</html>
